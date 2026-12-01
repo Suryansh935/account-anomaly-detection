@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+backend/venv/
+
+# Environment variables
+.env
+.env.*
+
+# Uploaded and processed files
+backend/input_files/
+backend/processed_files/
+
+# Logs
+*.log

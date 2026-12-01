@@ -1,0 +1,26 @@
+from fastapi import FastAPI, Depends
+from sqlalchemy.orm import Session
+from sqlalchemy import text
+from app.routes.files import router as files_router
+from app.routes.anomalies import router as anomalies_router
+from app.routes.dashboard import router as dashboard_router
+from app.database.session import get_db
+from app.routes.accounts import router as accounts_router
+
+app = FastAPI()
+app.include_router(files_router)
+app.include_router(anomalies_router)
+app.include_router(dashboard_router)
+app.include_router(accounts_router)
+
+@app.get("/test-db")
+def test_db(db: Session = Depends(get_db)):
+
+    result = db.execute(text("SELECT DATABASE()"))
+
+    database_name = result.scalar()
+
+    return {
+        "message": "Database connected successfully",
+        "database": database_name
+    }
