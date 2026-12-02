@@ -5,15 +5,14 @@ __pycache__/
 
 # Virtual environments
 venv/
-backend/venv/
 
 # Environment variables
 .env
 .env.*
 
 # Uploaded and processed files
-backend/input_files/
-backend/processed_files/
+input_files/
+processed_files/
 
 # Logs
 *.log

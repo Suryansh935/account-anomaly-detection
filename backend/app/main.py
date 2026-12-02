@@ -6,8 +6,24 @@ from app.routes.anomalies import router as anomalies_router
 from app.routes.dashboard import router as dashboard_router
 from app.database.session import get_db
 from app.routes.accounts import router as accounts_router
+from contextlib import asynccontextmanager
+from app.services.file_watcher import start_file_watcher, observer
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    start_file_watcher()
+
+    try:
+        yield
+    finally:
+        observer.stop()
+        observer.join()
+        print("File watcher stopped")
+
+app = FastAPI(lifespan=lifespan)
+
 app.include_router(files_router)
 app.include_router(anomalies_router)
 app.include_router(dashboard_router)
