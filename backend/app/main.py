@@ -8,11 +8,13 @@ from app.database.session import get_db
 from app.routes.accounts import router as accounts_router
 from contextlib import asynccontextmanager
 from app.services.file_watcher import start_file_watcher, observer
-
-
+from app.workers.worker import start_workers
+from app.workers.worker import start_workers, recover_pending_jobs
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-
+    
+    recover_pending_jobs()
+    start_workers()
     start_file_watcher()
 
     try:
